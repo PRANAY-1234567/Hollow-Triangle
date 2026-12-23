@@ -1,15 +1,23 @@
-📘 Hollow Pyramid Star Pattern in Python
+# Hollow Pyramid Star Pattern in Python
 
-📌 Overview
+## 📌 Overview
 
-This Python program prints a Hollow Pyramid Star (*) Pattern using nested loops and conditional statements.
+This Python program prints a **Hollow Pyramid Star Pattern** using nested `for` loops.
 
-Unlike a filled pyramid, this pattern prints stars only at the boundaries of the pyramid and leaves spaces inside, creating a hollow structure.
+The program uses spaces and asterisks (`*`) to create a pyramid shape with an empty interior. The last row is completely filled with stars.
 
-This example demonstrates important programming concepts such as nested loops, conditional logic, and pattern formatting.
+## 🛠️ Concepts Used
 
-⚙️ Source Code
+- Python `for` loop
+- Nested `for` loops
+- `range()` function
+- Conditional statements (`if`)
+- String multiplication
+- `print()` function with `end` parameter
 
+## 💻 Source Code
+
+```python
 n = 4
 
 for i in range(1, n+1):
@@ -21,95 +29,50 @@ for i in range(1, n+1):
         else:
             print(" ", end=" ")
 
-    print()
-🧠 How It Works
-1️⃣ Define Number of Rows
-n = 4
+print()
+```
 
-This variable controls the height of the pyramid.
+## ▶️ Output
 
-2️⃣ Outer Loop – Controls Rows
-for i in range(1, n+1):
+```text
+    *
+   * *
+  *   *
+ * * * * *
+```
 
-Iterates from 1 to n
+## ⚙️ How It Works
 
-Each iteration prints one row of the pyramid.
+1. **Initialize the number of rows**
+   - `n = 4` defines the height of the pyramid.
 
-3️⃣ Print Leading Spaces
-print(" " * (n - i), end=" ")
+2. **Outer loop**
+   - `for i in range(1, n+1)` controls the number of rows.
 
-Adds spaces before the stars
+3. **Print leading spaces**
+   - `" " * (n - i)` prints spaces before the stars to align the pyramid.
 
-Keeps the pyramid center aligned.
+4. **Inner loop**
+   - `for j in range(1, 2*i)` controls the number of positions in each row.
 
-4️⃣ Inner Loop – Controls Columns
-for j in range(1, 2*i):
+5. **Apply conditions**
+   - `j == 1`: Prints the first star.
+   - `j == 2*i - 1`: Prints the last star.
+   - `i == n`: Prints stars across the entire last row.
+   - Otherwise, prints spaces to keep the pyramid hollow.
 
-Prints elements across the row
+6. **Print the pattern**
+   - `end=" "` keeps the output on the same line.
+   - `print()` moves to a new line after the loops finish.
 
-Total positions follow the formula:
+## 📚 Key Learning Outcomes
 
-2*i - 1
+- Understanding nested loops.
+- Creating patterns using Python.
+- Using conditions inside loops.
+- Controlling spaces and alignment.
+- Understanding the `end` parameter in `print()`.
 
-This ensures the pyramid expands symmetrically.
+## 👨‍💻 Author
 
-5️⃣ Boundary Condition
-if j == 1 or j == 2*i - 1 or i == n:
-
-Stars are printed when:
-
-j == 1 → Left edge of pyramid
-
-j == 2*i - 1 → Right edge of pyramid
-
-i == n → Last row (completely filled)
-
-Otherwise, spaces are printed to create the hollow interior.
-
-▶️ Sample Output
-    * 
-   * * 
-  *   * 
- * * * * * * *
- 
-🔑 Key Concepts Demonstrated
-
-Nested loops
-
-Conditional statements (if-else)
-
-Pattern design using mathematics
-
-String multiplication
-
-Console formatting
-
-⏱️ Time Complexity
-
-O(n²)
-Each row contains multiple column operations.
-
-🚀 Customization
-
-You can increase the pyramid size by modifying:
-
-n = 6
-
-Example larger pyramid:
-
-     *
-    * *
-   *   *
-  *     *
- *       *
-* * * * * * * * *
-📚 Learning Outcomes
-After studying this program, you will understand:
-
-How to create hollow geometric patterns
-
-How to combine loops with conditional logic
-
-How to control alignment and spacing in console output
-
-How mathematical formulas help design patterns
+Pranay Jadhao
